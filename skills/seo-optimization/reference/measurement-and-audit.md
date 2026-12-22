@@ -36,8 +36,9 @@ shortcuts, or content generation at scale without a policy/risk preflight.
 
 ## Live Evidence Toolchain — instrument the session before recommending
 
-Pull live evidence before recommending anything. When an instrument is missing, use the fallback
-and say plainly which claims rest on second-hand or assumed data.
+Pull live evidence before recommending anything. When an instrument is missing, read the same site
+in the signed-in browser where the machine has one; only then use the fallback, and say plainly
+which claims rest on second-hand or assumed data.
 
 | Evidence needed | Preferred instrument | Fallback when absent |
 |---|---|---|
@@ -284,7 +285,7 @@ Full audit of a DEPLOYED site = 3 parallel read-only research agents that triang
 
 1. **SERP + competitor + intent agent** — inspect the live SERP for top 5-7 head and tail queries, deep-fetch top 3-5 competitors, compare title/meta/canonical/JSON-LD/word count/internal links, honest about off-site signals.
 2. **In-repo technical audit** — file:line evidence on every head-tag emission, JSON-LD, sitemap entry, robots section, internal-link source, content depth, bucketed FIX-now / FIX-later / DEFER / NOT-FIXABLE.
-3. **Deployed crawlability audit** — fetch rendered HTML for ~30 representative URLs with a Googlebot UA (plus any bot-bypass header the site requires), capture title/desc/canonical/robots/JSON-LD/H1/response headers, probe for UA divergence (cloaking risk).
+3. **Deployed crawlability audit** — fetch rendered HTML for ~30 representative URLs with a Googlebot UA (plus any verification header the site requires), capture title/desc/canonical/robots/JSON-LD/H1/response headers, probe for UA divergence (cloaking risk).
 
 The lenses run as parallel read-only subagents, or inline in the main context when the site is small enough to reason about directly; all three stay read-only either way.
 

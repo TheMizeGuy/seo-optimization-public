@@ -1,5 +1,11 @@
 # Changelog — seo-optimization (public)
 
+## 1.3.4 — 2026-12-21
+
+- Verify no longer hands the owner the Search Console indexing request and the Rich Results Test
+  when the machine has a signed-in browser the owner lets it use: the session does both itself.
+- When a measurement tool is missing, read the same site in that browser before asking for an export.
+
 ## 1.3.3 — 2026-11-09
 
 Correctness release: rules that a close reader applies as written and gets wrong.

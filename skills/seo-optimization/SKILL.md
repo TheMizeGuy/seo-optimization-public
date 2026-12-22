@@ -167,9 +167,9 @@ before title polish before schema hygiene. Do not spend equal effort on 1%-weigh
 - The red-flags self-check (above) re-run against the final diff comes back clean.
 - Post-deploy: rendered-HTML check repeated on production, not assumed from staging.
 
-Some of these need access the session may not have: the indexing request is made in the
-owner's Search Console, the production check needs the deploy, and the Rich Results Test needs a
-browser. Run every check the session can reach and report its actual output. Where the Rich
+The production check needs the deploy. The indexing request (Search Console) and the Rich Results
+Test need a browser: do both yourself where the machine has a signed-in one and its owner lets you
+use it. Run every check the session can reach and report its actual output. Where the Rich
 Results Test is out of reach, check each changed block against the practical minimums in
 `reference/structured-data.md` and say the test itself is still owed. Hand the checks that could
 not be run to the owner as a list (URL, check, expected result) and state plainly that they are
