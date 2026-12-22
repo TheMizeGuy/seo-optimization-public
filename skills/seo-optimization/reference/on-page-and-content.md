@@ -132,7 +132,7 @@ Serve via `<picture>` with AVIF → WebP → JPEG fallback.
 
 ## E-E-A-T
 
-Content quality is the #1 ranking factor at 23% weight (First Page Sage 2025). Trustworthiness is the center — Experience, Expertise, and Authoritativeness all build toward it.
+Content quality is the #1 ranking factor (weights: SKILL.md). Trustworthiness is the center — Experience, Expertise, and Authoritativeness all build toward it.
 
 | Component | Question | Evaluated via |
 |---|---|---|
@@ -153,7 +153,7 @@ Content quality is the #1 ranking factor at 23% weight (First Page Sage 2025). T
 | Source citations | Link to primary sources, studies, official docs |
 | Original research | Proprietary data, surveys, case studies, experiments |
 | Process documentation | Show the work: screenshots, methodology, original photos |
-| Update dates | Visible "last updated"; content freshness = 6% ranking factor |
+| Update dates | Visible "last updated" |
 | User-generated proof | Comments, testimonials, community validation |
 
 ### Scrutiny by category
@@ -179,7 +179,7 @@ Categories: health & safety, financial, legal, news/current events, groups of pe
 
 ## Topical Authority and Content Clusters
 
-Niche expertise = 13% of ranking weight (First Page Sage). Built through systematic topic coverage, pillar → cluster.
+Niche expertise is built through systematic topic coverage, pillar → cluster.
 
 | | Pillar page | Cluster page |
 |---|---|---|
@@ -193,7 +193,7 @@ Impact data (all four are Apr 2026 internal-benchmark figures, none re-confirmed
 
 ## Freshness, Decay, and Cannibalization
 
-Freshness signal: annual updates = +4.6 positions average; visible "last updated" dates; freshness = 6% ranking factor.
+Freshness signal: pages updated at least once a year gain 4.6 positions on average over stale ones (First Page Sage, Q1 2025 dataset); show a "last updated" date.
 
 | Content type | Update frequency | What to update |
 |---|---|---|
@@ -263,7 +263,7 @@ the basis used when reporting the score.
 | Completeness | Comparable depth to the SERP because the needed subtopics are covered, not because the word count was padded |
 | Topical coverage | >80% of target entities (NLP tool score) |
 | Originality | >50% original value-add |
-| Engagement | Scroll depth / time on page / return rate above site average (behavioral signals = 12% ranking weight) |
+| Engagement | Scroll depth / time on page / return rate above site average |
 | E-E-A-T | All implementation signals present |
 | Technical | Schema, images, headings, internal links optimized |
 

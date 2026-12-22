@@ -6,7 +6,7 @@ of September 2026, primary-sourced (Google Search Central, Search Status Dashboa
 crawler docs), and behaviorally tested against the failure mode that actually matters — capable
 models over-optimizing subtly, not crudely.
 
-**Version 1.3.4** · MIT · one skill, ten reference files, no dependencies
+**Version 1.3.5** · MIT · one skill, ten reference files, no dependencies
 
 ## Install
 
@@ -32,9 +32,10 @@ AND symlinking the skill loads it twice.
 
 ## Using it
 
-No commands to learn. The skill auto-triggers on SEO-shaped requests — rankings, keyword
-research, titles/meta, structured data, traffic drops, indexing problems, AI-search visibility,
-migrations, local/e-commerce/YMYL work. Ask naturally:
+No commands to learn. The skill auto-triggers when a change adds, moves or removes a public page
+or alters what a search engine reads from one, and on SEO requests — rankings, keyword research,
+traffic drops, indexing problems, AI-search visibility, migrations, local/e-commerce/YMYL work.
+Ask naturally:
 
 ```text
 Why did our organic traffic drop 30% this month?
@@ -57,7 +58,7 @@ troubleshooting table.
   rationalization table for the tempting-but-wrong moves, and a red-flags self-check.
 - **Ranking-weight-ordered workflow** — live SERP/intent validation and the destination test
   first, a policy/risk preflight (scaled content, AI-response manipulation, doorways), audit
-  before optimizing, and verification via rendered Googlebot-UA captures.
+  before optimizing, and verification via rendered production captures.
 - **Non-branded demand capture** — function-query coverage (rank for what the site *does*),
   the query→page map, an authority-relative prioritization ladder, honest zero-volume handling,
   and the non-branded scoreboard.

@@ -136,7 +136,7 @@ AIO-citation overlap with top-10 organic fell from **~76% (mid-2024) to 17-38% (
 
 ### The destination pattern (core-update evidence — the winning posture)
 
-Two consecutive 2026 core updates (March 27-Apr 8; May 21-Jun 2) moved visibility from **intermediaries** (aggregators, comparison hubs, commentary/summary layers, OTAs, social/UGC surfaces — YouTube, Reddit, TripAdvisor, Expedia among the losers) to **first-party destinations** (official institutions, direct brands, specialist publishers, canonical references). May-core winner drivers: intent match, market fit, source type (Sistrix 8,887-domain dataset; Aleyda Solis / SEJ analyses, Jun 2026).
+The March and May 2026 core updates moved visibility from **intermediaries** (aggregators, comparison hubs, commentary/summary layers, OTAs, social/UGC surfaces — YouTube, Reddit, TripAdvisor, Expedia among the losers) to **first-party destinations** (official institutions, direct brands, specialist publishers, canonical references). May-core winner drivers: intent match, market fit, source type (Sistrix 8,887-domain dataset; Aleyda Solis / SEJ analyses, Jun 2026).
 
 Apply a **destination test** to every content plan: is this site the natural endpoint for the query (owns the data / inventory / expertise), or a layer between the user and the answer? Being the first-party destination is the winning pattern for classic ranking AND AI citation. Aggregation-shaped content is structurally at risk regardless of polish.
 

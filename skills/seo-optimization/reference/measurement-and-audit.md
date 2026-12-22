@@ -44,7 +44,7 @@ which claims rest on second-hand or assumed data.
 |---|---|---|
 | Queries, clicks, impressions, position | GSC API/MCP: search analytics with 28-day windows, period comparison, branded/non-branded split | Ask the owner for a GSC Performance export; never substitute third-party estimates |
 | Per-URL index state | GSC URL Inspection: always read `last_crawl` and apply the lag discipline below | Owner-provided GSC UI screenshots |
-| What Googlebot can fetch | Rendered production capture with a Googlebot UA (commands in technical-seo.md) | Any HTTP client with the Googlebot UA; never a logged-in browser view |
+| What Google can fetch | GSC URL Inspection live test; for many URLs, a live production fetch (commands in technical-seo.md) | The production fetch alone, labeled as an ordinary client's view; never a logged-in browser view |
 | Rendered DOM of JS-heavy pages | Headless browser against production | GSC URL Inspection live test |
 | Live SERP shape for target queries | In-session web search (WebSearch or equivalent) plus a direct fetch of the results page; read page type, features, and who ranks from the live results, never from memory | State that the SERP was not checked; mark every intent claim as an assumption |
 | Competitor page facts | Fetch competitors' live pages (title/meta/schema/depth/links) | Third-party exports, labeled as third-party |
@@ -53,9 +53,9 @@ which claims rest on second-hand or assumed data.
 
 Two probing rules, production-verified:
 
-- **Origin vs edge.** Behind a CDN or bot-protection layer, probe both — when they disagree, the
-  edge answer is what Google sees. Full rule + probe commands: technical-seo.md § Rendered
-  Production Capture (canonical home).
+- **Origin vs edge.** Behind a CDN or bot-protection layer, probe both. A challenge at the edge
+  says nothing about Google: technical-seo.md § Rendered Production Capture has the rule and the
+  commands.
 - **Sample-probe sitemaps.** Fetch 10-30 random `<loc>` URLs and confirm each returns 200, is
   self-canonical, and carries no noindex. Sitemap generators leak 404s and redirects under
   specific parameter scopes that homepage spot-checks never catch.
@@ -110,7 +110,7 @@ intended.
 
 | Trap | Reality | Rule |
 |---|---|---|
-| Page Indexing bucket counts (Crawled — not indexed, Soft 404, Duplicate…) | Lag Google's re-crawl by days to weeks | Verify current production behavior with a Googlebot-UA fetch before implementing anything |
+| Page Indexing bucket counts (Crawled — not indexed, Soft 404, Duplicate…) | Lag Google's re-crawl by days to weeks | Verify current production behavior with a live fetch before implementing anything |
 | URL Inspection fields (`referring_urls`, `google_canonical`, `coverage_state`) | Per-field snapshots from that URL's last crawl — observed 2–29 days stale; a stale `referring_urls` manufactures phantom sitemap bugs | Read `last_crawl` first; anything older than the relevant deploy is lag, not defect |
 | Sitemaps API "indexed" numbers | The per-sitemap indexed field is deprecated (always 0); tools surfacing an `indexed_urls` count are showing the SUBMITTED count | The true Indexed count is GSC-UI-only. API-reachable recovery proxies: 28-day clicks/impressions/position trends + flagship-URL inspection pass rate |
 | "Duplicate, Google chose different canonical" within two weeks of a content fix | Google's canonical re-evaluation takes up to two weeks after the fix (canonicalization doc, Jul 10, 2026) | Inside the window it is ALREADY-FIXED lag; re-check after two weeks before touching anything |
@@ -118,7 +118,7 @@ intended.
 
 Classify every GSC-sourced finding before acting:
 
-- **LIVE-DEFECT**: reproduces on a live Googlebot-UA fetch today → fix it.
+- **LIVE-DEFECT**: reproduces today on a live production fetch or in URL Inspection's live test → fix it.
 - **ALREADY-FIXED**: GSC is lagging a shipped change → request re-crawl / Validate Fix; no code change.
 - **INTENDED**: working as designed → document and close.
 
@@ -285,7 +285,7 @@ Full audit of a DEPLOYED site = 3 parallel read-only research agents that triang
 
 1. **SERP + competitor + intent agent** — inspect the live SERP for top 5-7 head and tail queries, deep-fetch top 3-5 competitors, compare title/meta/canonical/JSON-LD/word count/internal links, honest about off-site signals.
 2. **In-repo technical audit** — file:line evidence on every head-tag emission, JSON-LD, sitemap entry, robots section, internal-link source, content depth, bucketed FIX-now / FIX-later / DEFER / NOT-FIXABLE.
-3. **Deployed crawlability audit** — fetch rendered HTML for ~30 representative URLs with a Googlebot UA (plus any verification header the site requires), capture title/desc/canonical/robots/JSON-LD/H1/response headers, probe for UA divergence (cloaking risk).
+3. **Deployed crawlability audit** — fetch rendered HTML for ~30 representative URLs from production, capture title/desc/canonical/robots/JSON-LD/H1/response headers, probe for UA divergence (cloaking risk). How: technical-seo.md § Rendered Production Capture.
 
 The lenses run as parallel read-only subagents, or inline in the main context when the site is small enough to reason about directly; all three stay read-only either way.
 
@@ -404,7 +404,7 @@ size account for the whole drop, and a rollout match at step 3 never skips step 
 | 1. Is the drop real? | Compare GSC clicks vs GA4 organic sessions for the same window. Divergence points at measurement, not ranking: broken analytics tag, consent-banner change, GSC property/permission change, timezone or date-range mismatch | Tracking breakage |
 | 2. Manual action / security | GSC Manual Actions + Security Issues. Five minutes, and it changes everything downstream | Penalty → anti-patterns.md recovery path |
 | 3. Update timing | Drop date vs Search Status Dashboard rollouts. Inside a rollout: no panic edits; wait at least a full week after completion before comparing data. Repairing a technical regression found at step 4 is not a panic edit and is done at once | Algorithmic reassessment → framework below |
-| 4. Technical regression | Diff recent deploys against the classic traps (technical-seo.md): shipped noindex/robots block, canonical regression, 5xx spikes, lost redirects, sitemap breakage. Rendered-capture the top losing URLs with a Googlebot UA | Self-inflicted technical |
+| 4. Technical regression | Diff recent deploys against the classic traps (technical-seo.md): shipped noindex/robots block, canonical regression, 5xx spikes, lost redirects, sitemap breakage. Rendered-capture the top losing URLs from production, and run one through URL Inspection's live test, which shows an edge rule that blocks Google | Self-inflicted technical |
 | 5. SERP-shape shift | Stable positions but fewer clicks? Check whether AI Overviews arrived on your money queries, a feature you owned (snippet, image pack) vanished, or ads/shopping units expanded. Segment GSC by query and compare CTR at constant position | SERP layout change, not ranking loss |
 | 6. Seasonality / demand | Year-over-year same-period comparison (GSC holds 16 months; Trends for the topic). Compare clicks, not impressions/CTR/position, while the window crosses the Sep 2025 `num=100` removal or the May 2025-Apr 2026 logging error (GSC Limitations). A drop that recurs annually is demand, not ranking | Seasonal demand |
 | 7. Competition / decay | Position slippage on stable queries → run decay + cannibalization detection (on-page-and-content.md); re-fetch the current SERP winners and diff what they added | Content/competitive erosion |
@@ -417,7 +417,7 @@ you already shipped past.
 
 ## Core Update Response Framework
 
-### During Rollout (Day 0-14)
+### During the Rollout
 
 1. **Don't panic-edit.** Changes during rollout create noise. Repairing a live technical defect (a shipped noindex, a robots block, a canonical regression, 5xx errors) is not a panic edit: fix it at once, rollout or not.
 2. Monitor GSC impressions and clicks daily by template type.
@@ -426,7 +426,7 @@ you already shipped past.
 
 ### After Rollout Completes
 
-1. Wait for rollout completion (check Google Search Status Dashboard). Confirmed 2026 entries as of Sep 22: Feb 5-27 Discover core, Mar 24-25 spam, Mar 27-Apr 8 core, May 21-Jun 2 core, Jun 24-26 spam, Aug 18-20 spam. No core update since Jun 2 despite continuous unconfirmed tracker volatility — an unconfirmed spike is not a rollout.
+1. Wait for rollout completion. Read its dates on the [Search Status Dashboard's ranking history](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history), never from a list in a document.
 2. Document impact: compare 7-day pre/post impressions, clicks, positions.
 3. Categorize pages: gained, stable, lost.
 4. Analyze "lost" pages for common traits (thin content, weak E-E-A-T, outdated info).
@@ -449,7 +449,6 @@ you already shipped past.
 - Operates at **site level**, not page level — too much unhelpful content drags the entire site down.
 - Behavioral inputs are inferred, not confirmed: the 2024 API leak and DOJ trial testimony describe click-based signals (NavBoost good/bad clicks, last-longest-click); Google denies using bounce rate or dwell time directly. Treat as directional.
 - Recovery requires sustained quality improvement, not one-off fixes; timeline 6-18 months for sites classified "mostly unhelpful" (within the general 6–24-month algorithmic-recovery window, SKILL.md).
-- Pages updated at least once per year gain an average of 4.6 positions vs stale pages (First Page Sage, Q1 2025 dataset).
 
 ## Quick Wins vs Long-Term Investments
 

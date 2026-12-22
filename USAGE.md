@@ -6,11 +6,13 @@ doctrine lives in [`skills/seo-optimization/SKILL.md`](skills/seo-optimization/S
 
 ## How it triggers
 
-The skill loads automatically when a request looks like SEO work: rankings, organic traffic,
-keyword research, titles/meta/headings, structured data, internal linking, Core Web Vitals for
-search, E-E-A-T, backlinks, AI-search visibility (AI Overviews, AI Mode, ChatGPT, Perplexity),
-traffic drops, indexing problems, penalties, migrations, new-site setup, local/GBP, e-commerce,
-YMYL, video/image, or international SEO. To force it, invoke the Skill tool with
+The skill loads automatically when a change adds, moves or removes a public page or alters what a
+search engine reads from one (title, meta description, headings, content, canonical, robots,
+sitemap, JSON-LD, hreflang, internal links), and when a request looks like SEO work: rankings,
+organic traffic, keyword research, Core Web Vitals for search, E-E-A-T, backlinks, AI-search
+visibility (AI Overviews, AI Mode, ChatGPT, Perplexity), traffic drops, indexing problems,
+penalties, migrations, new-site setup, local/GBP, e-commerce, YMYL, video/image, or international
+SEO. To force it, invoke the Skill tool with
 `seo-optimization` (plugin installs: `seo-optimization:seo-optimization`).
 
 It also triggers on the *temptation* cases — "should we add keywords/schema/SEO copy here?" —
@@ -30,13 +32,13 @@ Every engagement follows the same spine:
    pages, or AI-response manipulation get declined with the compliant alternative, not silently
    executed.
 3. **Audit before optimizing** on existing sites — three read-only lenses (SERP/competitor,
-   in-repo technical with file:line evidence, deployed crawlability via rendered Googlebot-UA
+   in-repo technical with file:line evidence, deployed crawlability via rendered production
    fetches). GSC-sourced findings are classified LIVE-DEFECT / ALREADY-FIXED / INTENDED before
    any fix ships, because GSC describes Google's last crawl, not your current deploy.
 4. **Implementation through the naturalness gate** — would this element read the same if search
    engines didn't exist? Keyword-container titles, query-mapped headings, entity stuffing, and
    boilerplate keyword edits all fail the gate regardless of which "signal" justifies them.
-5. **Verification before "done"**: rendered production capture with a Googlebot UA, Rich
+5. **Verification before "done"**: rendered production capture as an ordinary client, Rich
    Results Test on changed schema, sitemap entries shipped in the same change, a red-flags
    self-check on the final diff. Checks the session cannot run (an indexing request, a
    production check that waits on the deploy) are handed to the owner as a named list, never
@@ -79,7 +81,7 @@ The seven-step runbook in `reference/measurement-and-audit.md` runs in order, ch
 checks first: (1) is the drop real (GSC vs analytics divergence = tracking breakage), (2)
 manual actions/security, (3) update timing vs the Search Status Dashboard (no panic edits
 mid-rollout), (4) technical regressions from recent deploys verified against live
-Googlebot-UA fetches, (5) SERP-shape shifts (AI Overviews arriving on your money queries), (6)
+production, (5) SERP-shape shifts (AI Overviews arriving on your money queries), (6)
 year-over-year seasonality, (7) competitive erosion/decay. Every comparison is segmented three
 ways — by template, branded vs non-branded, and search type — before any conclusion. GSC bucket
 findings get the lag discipline: only defects that reproduce live today become engineering
@@ -104,7 +106,7 @@ The skill is not only for big engagements:
 | Skill doesn't trigger on an SEO-shaped prompt | Not installed, or the prompt misses the trigger description | `claude plugin list` to verify install; invoke the Skill tool directly by name |
 | Recommendation reads keyword-stuffed even though no single element looks spammy | Systematic mild over-optimization — the exact failure the skill gates | Re-run the naturalness gate and red-flags self-check in SKILL.md against the element |
 | A schema change breaks rich results | Markup diverges from visible content, or an eligibility-only field lacks real data | `reference/structured-data.md` mirror-visible-content rule; validate with the Rich Results Test; never fabricate `aggregateRating` |
-| GSC reports problems the live site doesn't show | GSC reflects Google's last crawl — days to weeks stale | Apply the lag discipline: classify LIVE-DEFECT / ALREADY-FIXED / INTENDED via a live Googlebot-UA fetch before filing fixes |
+| GSC reports problems the live site doesn't show | GSC reflects Google's last crawl — days to weeks stale | Apply the lag discipline: classify LIVE-DEFECT / ALREADY-FIXED / INTENDED against live production before filing fixes |
 | Deliverable promises rankings from on-page tweaks alone | The honesty rule was skipped | Re-read SKILL.md's honesty rule: state the on-site/off-site split and 6-24-month algorithmic timelines |
 | Plugin update installed but a running session behaves old | Live sessions cache loaded plugins | `/reload-plugins`, or start a new session |
 

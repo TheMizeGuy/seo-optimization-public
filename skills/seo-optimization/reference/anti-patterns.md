@@ -21,7 +21,7 @@ structured-data actions strip ALL rich results site-wide.
 | Violation | What it looks like | Severity |
 |---|---|---|
 | Scaled content abuse | Mass-produced pages (AI or human) primarily for ranking | Critical — March 2024's primary target |
-| Site reputation abuse (parasite SEO) | Third-party or weakly owned content exploiting the host domain's authority. Policy rewritten Aug 28, 2026 ("Site reputation policy"): judged on presentation relative to the host, quality relative to the main domain, stated or implied authorship, and near-identical reuse across other sites | Critical outside the EEA — manual action on the affected section. Inside the EEA no manual actions (European Commission mandate): the section is separated in Google's systems and ranks on its own merits. Not a named target of the March/June/August 2026 spam updates |
+| Site reputation abuse (parasite SEO) | Third-party or weakly owned content exploiting the host domain's authority. Policy rewritten Aug 28, 2026 ("Site reputation policy"): judged on presentation relative to the host, quality relative to the main domain, stated or implied authorship, and near-identical reuse across other sites | Critical outside the EEA — manual action on the affected section. Inside the EEA no manual actions (European Commission mandate): the section is separated in Google's systems and ranks on its own merits. No 2026 spam update names it as a target |
 | Expired domain abuse | Buying domains to exploit residual authority | Critical |
 | Cloaking / sneaky redirects | Different content for bots vs users | Critical |
 | Link schemes | Paid links without `rel="sponsored"`, PBNs, exchanges | High — a small site does not survive a link action |
@@ -101,7 +101,7 @@ Run these against any page you just optimized:
 | Signal | Diagnosis | Path |
 |---|---|---|
 | GSC manual-action notification | Manual action | Fix every listed violation → document → reconsideration request (10–30 days). Honest, specific, evidence-backed |
-| Drop coincides exactly with a confirmed update (check the Search Status Dashboard; 2026 so far: Feb Discover core, Mar spam, Mar core, May core, Jun spam, Aug 18-20 spam — no core update since Jun 2 as of Sep 22, 2026, while tracker volatility ran hot) | Algorithmic | No reconsideration exists. Fix quality; recovery lands at subsequent core updates — 6–24 months, and core updates can be a quarter or more apart. A tracker spike without a dashboard entry is not an update |
+| Drop coincides exactly with an update on the [Search Status Dashboard's ranking history](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history) | Algorithmic | No reconsideration exists. Fix quality; recovery lands at subsequent core updates — 6–24 months, and core updates can be a quarter or more apart. A tracker spike without a dashboard entry is not an update |
 | Gradual decline over months | Decay/competition | Content refresh + gap analysis, not penalty response |
 | One template affected | Template-level thinness | Fix or noindex the template |
 

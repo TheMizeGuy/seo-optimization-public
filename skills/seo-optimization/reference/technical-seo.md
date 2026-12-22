@@ -225,12 +225,13 @@ anti-patterns.md, tool-metric cargo cult.
 
 ## Rendered Production Capture
 
-For deployed technical audits, source HTML is not enough. Capture what Google can fetch and what
+For deployed technical audits, source HTML is not enough. Capture what production serves and what
 the rendered DOM exposes:
 
 ```bash
-curl -sI -A 'Googlebot/2.1 (+http://www.google.com/bot.html)' https://example.com/page
-curl -sL -A 'Googlebot/2.1 (+http://www.google.com/bot.html)' https://example.com/page \
+# add the site's verification header (-H) where its edge needs one
+curl -sI https://example.com/page
+curl -sL https://example.com/page \
   | rg -i '<title|canonical|robots|hreflang|application/ld\+json'
 curl -s https://example.com/robots.txt
 curl -s https://example.com/sitemap.xml | xmllint --noout -
@@ -241,11 +242,15 @@ Then verify the same URL in Search Console URL Inspection: indexed canonical, cr
 rendered HTML, screenshot, discovered structured data, and any page-indexing/CWV/enhancement
 issues. Production capture wins over repo assumptions when they disagree.
 
-Behind a CDN or bot-protection layer, a blocked/challenged curl is not evidence about Googlebot:
-probe the origin directly (container/SSH curl against localhost) AND through the edge. The edge
-answer is what Google sees; the origin answer isolates whether the app or the edge config is at
-fault. And before fixing anything GSC reported, apply the lag discipline in
-measurement-and-audit.md; the report may describe a state you already shipped past.
+Behind a CDN or bot-protection layer, a blocked or challenged curl is not evidence about
+Googlebot, whatever user agent it sends: an edge that verifies crawlers by address challenges a
+claimed Googlebot and lets the real one through. URL Inspection's live test shows what Google gets.
+To tell an application fault from an edge rule, compare a direct origin fetch (container or SSH
+curl against localhost) with a request that the edge lets through. Whether the application answers
+crawlers differently (cloaking) shows on the origin or a local build, asked as Googlebot.
+
+Before fixing anything GSC reported, apply the lag discipline in measurement-and-audit.md; the
+report may describe a state you already shipped past.
 
 ### LCP (highest-leverage fixes first)
 

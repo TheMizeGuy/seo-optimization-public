@@ -1,5 +1,15 @@
 # Changelog — seo-optimization (public)
 
+## 1.3.5 — 2026-12-22
+
+- The weight table follows First Page Sage's Q3 2026 edition: niche expertise and engagement rank
+  above title keywords and backlinks.
+- Dates of Google updates are read on the Search Status Dashboard, not from a list in the skill.
+- Production is fetched as an ordinary client. An edge that verifies crawlers refuses a claimed
+  Googlebot, so a challenge there proves nothing; URL Inspection's live test shows what Google gets.
+- The skill loads when a change adds, moves or removes a public page, or changes anything a search
+  engine reads from one.
+
 ## 1.3.4 — 2026-12-21
 
 - Verify no longer hands the owner the Search Console indexing request and the Rich Results Test

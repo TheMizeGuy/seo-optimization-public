@@ -1,6 +1,6 @@
 ---
 name: seo-optimization
-description: "Use when doing any SEO work on any website — auditing or improving Google rankings, organic traffic, or search visibility; keyword research and non-branded query targeting (rank for what the site does); writing or reviewing titles, meta descriptions, headings, or content for search; structured data / JSON-LD; internal linking; Core Web Vitals for search; E-E-A-T or topical authority; backlinks and off-page authority; AI search visibility (AI Overviews, AI Mode, GEO, AEO, ChatGPT, Perplexity); diagnosing traffic drops, penalties, indexing problems, or core-update impact; site migrations; new-site SEO setup; local SEO and Google Business Profile; e-commerce, YMYL, video/image, and international SEO. Also use when tempted to add keywords, schema, or SEO copy to a page — this skill decides whether that is optimization or bloat. Keywords: SEO, rankings, SERP, keyword research, long-tail, query mapping, title tag, sitemap, canonical, crawl, index, CTR, over-optimization."
+description: "Use when adding, moving or removing a public page or URL, when changing anything a search engine reads from one (title, meta description, headings, content, canonical, robots, sitemap, JSON-LD, hreflang, internal links), and for any other SEO work on any website: auditing or improving Google rankings, organic traffic or search visibility; keyword research and non-branded query targeting; Core Web Vitals for search; E-E-A-T and topical authority; backlinks; AI search visibility (AI Overviews, AI Mode, GEO, AEO, ChatGPT, Perplexity); diagnosing traffic drops, penalties, indexing problems or core-update impact; site migrations; new-site setup; local SEO and Google Business Profile; e-commerce, YMYL, video, image and international SEO. Also use when tempted to add keywords, schema or SEO copy to a page: the skill decides whether that is optimization or bloat. Keywords: SERP, long-tail, query mapping, crawl, index, CTR, over-optimization."
 ---
 
 # SEO Optimization — natural ranking, real authority
@@ -9,8 +9,8 @@ description: "Use when doing any SEO work on any website — auditing or improvi
 
 Google ranks the best answer from the most trusted source. Optimization makes that quality
 legible to machines; it never substitutes for it. **Over-optimization is penalized harder than
-under-optimization**: the manual pure-spam actions issued alongside the March 2024 core update deindexed 837 of 49,345 tracked sites (Ian Nuttall's sample; every one showed AI-generated-content signals), and every update since has
-rewarded first-party "destination" content and demoted optimization theater (May 2026 core:
+under-optimization**: the manual pure-spam actions issued alongside the March 2024 core update deindexed 837 of 49,345 tracked sites (Ian Nuttall's sample; every one showed AI-generated-content signals), and the March and May 2026 core updates
+rewarded first-party "destination" content and demoted optimization theater (May:
 intermediaries and aggregators lost heavily — major losers −40% to −63% visibility, Sistrix —
 while first-party destination sources gained). Google's own May 2026 AI-search
 doctrine collapses the new surface into the old rule: "GEO is still SEO". No special markup, no
@@ -18,12 +18,7 @@ llms.txt, no chunk-rewriting; the same natural content wins both.
 
 **When in doubt, leave it out.**
 
-## When to use
-
-- Any ranking, organic-traffic, or search-visibility work — audit, implementation, or review
-- Writing/reviewing titles, meta descriptions, headings, content, anchors, or schema for search
-- Traffic drops, penalty triage, core-update response, migrations, new-site setup
-- AI-search visibility (AI Overviews / AI Mode / ChatGPT / Perplexity citations)
+## Scope
 
 **Not for:** paid search, pure social campaigns. Site-specific data-layer skills (a site's own
 GSC/GA4 pull workflows) handle their site's data plumbing — pair this skill with them, don't
@@ -34,15 +29,17 @@ banners, family-friendly rules, "untouchable" surfaces) always override anything
 
 | Factor | Weight | Implication |
 |---|---|---|
-| Consistent satisfying content | 23% | The #1 lever is always the content itself |
-| Keywords in title tag | 14% | One accurate title, not a keyword container |
-| Backlinks | 13% ↓ | Earned authority; declining weight since 2024 |
-| Niche expertise (topical authority) | 13% | Depth before breadth; clusters, not scattered posts |
-| Searcher engagement | 12% ↑ | NavBoost counts clicks, dwell, pogo-sticking |
-| Content freshness | 6% | Annual updates average +4.6 positions |
-| Everything else (schema, URL keywords, header keywords…) | ~1% each | Hygiene, never strategy |
+| Consistent satisfying content | 24% ↑ | The #1 lever is always the content itself |
+| Niche expertise (topical authority) | 14% ↑ | Depth before breadth; clusters, not scattered posts |
+| Searcher engagement | 13% ↑ | NavBoost counts clicks, dwell, pogo-sticking |
+| Keywords in title tag | 12% ↓ | One accurate title, not a keyword container |
+| Backlinks | 12% ↓ | Earned authority; declining weight |
+| Content freshness | 6% | Real updates, never a date bump; how often: `reference/on-page-and-content.md` |
+| Trustworthiness | 5% ↑ | E-E-A-T: `reference/on-page-and-content.md` |
+| Mobile-first 4%, link diversity 3%, page speed 2%, brand mentions 2% | 11% together | Keep them sound; rarely the lever |
+| Everything else (site security, internal links, schema, meta, URL and header keywords…) | 3% together | Hygiene, never strategy |
 
-(First Page Sage Q1 2025 — still the operative study; no 2026 refresh exists as of 2026-09.)
+Source: [First Page Sage, Q3 2026](https://firstpagesage.com/seo-blog/the-google-algorithm-ranking-factors/), its own estimates, not Google's figures.
 
 Confirmed internal signals worth acting on (2024 API leak + DOJ trial): **NavBoost** (good/bad
 clicks, last-longest-click, 13-month window): satisfy intent so users don't bounce back to the
@@ -112,9 +109,8 @@ query: page type, format, who ranks. Content type must match the SERP pattern (p
 rank for product SERPs; a blog post won't). If you can't check the live SERP, say so explicitly
 and mark the assumption. Then apply the **destination test**: is this site the natural endpoint
 for the query (owns the data, inventory, or expertise), or a layer between the user and the
-answer? Two consecutive 2026 core updates moved visibility from intermediaries to first-party
-destinations: aggregation-shaped content is structurally at risk regardless of polish, in both
-classic ranking and AI citation (evidence and sourcing: `reference/ai-search-geo.md` §4).
+answer? Aggregation-shaped content is structurally at risk regardless of polish, in both classic
+ranking and AI citation (evidence and sourcing: `reference/ai-search-geo.md` §4).
 
 **0.5. Run the policy/risk preflight before adding URLs or copy.** If the request asks for
 "maximum pages", "GEO hacks", "AI mentions", "programmatic scale", "city pages", "affiliate
@@ -134,16 +130,14 @@ path is fewer stronger pages with original evidence, clear ownership, crawlable 
 measurable user/business purpose.
 
 **1. Audit before optimizing** (existing sites) — `reference/measurement-and-audit.md`. For a
-deployed site, the proven full-audit shape is three parallel read-only agents that triangulate:
+deployed site, the proven full-audit shape is three read-only lenses that triangulate:
 SERP/competitor/intent + in-repo technical (file:line evidence) + deployed crawlability
-(rendered HTML, ~30 URLs, Googlebot UA). Never audit only the repo — audit what Google sees.
-The lenses run as parallel read-only subagents, or inline in the main context when the site is
-small enough to reason about directly; each stays read-only either way. Per-lens deliverable
-shapes and acceptance criteria are specified in `reference/measurement-and-audit.md` — check
-results against them before synthesizing.
+(rendered HTML, ~30 URLs). Never audit only the repo — audit what production serves. Run them as
+parallel subagents, or inline when the site is small, and check each result against its acceptance
+criteria in that file before synthesizing.
 
 Minimum evidence floor before any recommendation, audit or not: (1) live SERP for 2-3 target
-queries, (2) rendered HTML of the key pages via Googlebot UA, (3) GSC 28-day data when
+queries, (2) rendered HTML of the key pages from production, (3) GSC 28-day data when
 accessible. Prefer live instruments per the evidence toolchain in
 `reference/measurement-and-audit.md`, and label anything second-hand. Classify every GSC-sourced
 finding LIVE-DEFECT / ALREADY-FIXED / INTENDED before it enters the work list: GSC reports
@@ -158,8 +152,10 @@ before title polish before schema hygiene. Do not spend equal effort on 1%-weigh
 
 **4. Verify.** The work is done when each of these holds:
 
-- Rendered HTML fetched with a Googlebot UA (not view-source) shows the intended
-  title/meta/canonical/robots/H1 and JSON-LD on every changed URL.
+- Rendered HTML (not view-source) shows the intended title/meta/canonical/robots/H1 and JSON-LD
+  on every changed URL. Fetch it as an ordinary client, with the site's verification header where
+  its edge needs one; URL Inspection's live test shows what Google gets
+  (`reference/technical-seo.md` § Rendered Production Capture).
 - Every changed schema block passes the Rich Results Test with zero errors — structured data
   that fails validation is worse than none.
 - New/changed public routes appear in the sitemap in the same change; GSC URL inspection run
@@ -198,6 +194,7 @@ gap this skill exists to close, worked in both lanes at once.
 
 ```
 New site, no SEO?          -> measurement-and-audit (launch checklist) -> technical-seo -> on-page-and-content
+Adding, moving or removing a page? -> keyword-strategy (query→page map) -> on-page-and-content -> technical-seo (sitemap, canonical, 301/410)
 Traffic dropped?           -> measurement-and-audit (traffic-drop triage runbook) -> anti-patterns (penalty recovery)
 Not indexed / GSC 404s or coverage errors? -> measurement-and-audit (GSC lag discipline: LIVE-DEFECT / ALREADY-FIXED / INTENDED) -> technical-seo (indexing signals, status codes)
 Bad CTR at stable positions? -> measurement-and-audit (CTR quick-win loop) -> on-page-and-content (title/meta recipes)
