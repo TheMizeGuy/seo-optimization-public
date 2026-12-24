@@ -1,5 +1,46 @@
 # Changelog — seo-optimization (public)
 
+## 2.0.0 — 2026-12-24
+
+Rebuilt from evidence, a quarter of the size.
+
+**Why.** The skill was taken apart into 1,108 checkable claims, and each was held against its original
+source. 463 were true as written, 307 said more than their source, 132 had none, 117 were false, 77
+were outdated and 12 could not be checked. On the 269 questions where a wrong statement would do harm,
+sessions did no better with the skill than without it (81.8% against 83.6% right).
+
+**What stays** is what a strong model gets wrong or cannot know, plus the procedures that found or
+caused real faults on a live site. Each statement was traced to its source on 2026-12-24.
+
+**Gone:** every ranking-factor weight, click-rate tables by position, the split between on-site and
+off-site causes, recovery and migration timelines, word counts and publishing frequency, the
+naturalness gate, and the chapters on keywords, authority, local, video and YMYL that a model without
+the skill already knows.
+
+**Reversed, because the source says the opposite**
+
+- Two pages showing for one query are no reason to merge them.
+- A translated page that is not indexed is a finding, not the normal state.
+- Pages of a series do not point their canonical at page 1.
+- Google starts to drop URLs after about two days of 503, not a week.
+- Refusing `Google-Extended` also ends links in the Gemini app.
+- A structured-data manual action takes rich results from the affected pages only.
+- A disavow file is not maintained on a schedule.
+- No script fetches Google's result pages.
+
+**New since mid-December 2026**
+
+- Signed-out searchers have to sign in after result page 3 since 16 December, so rank trackers are blind or out of date below position 30, and Search Console counts fewer impressions there.
+- The December core update ran from 2 to 18 December. It also changed personalized results, which no signed-out tracker sees. A January 2027 core update is announced.
+- Refusing AI training, the AI report's clicks, Cloudflare's new crawler settings and the supplier feature, as they stand on 2026-12-24.
+
+**The description** names Search Console, indexing requests, AI crawlers and pasted advice, so that the
+skill loads where it is needed.
+
+**Measured before the release,** no skill against 1.3.5 against 2.0.0: on 487 settled questions 81.3%, 81.5%
+and 91.0% of the answers were right. On ten past problems with a known outcome, three runs each, the main
+answer was right every time in all three arms: the gain is in facts, not in reasoning.
+
 ## 1.3.5 — 2026-12-22
 
 - The weight table follows First Page Sage's Q3 2026 edition: niche expertise and engagement rank

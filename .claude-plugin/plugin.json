@@ -1,7 +1,7 @@
 {
   "name": "seo-optimization",
-  "version": "1.3.5",
-  "description": "Site-agnostic SEO playbook skill: natural ranking, real authority, zero keyword stuffing or over-optimization bloat. Primary-sourced September 2026 — naturalness gate, ranking-weight workflow, non-branded demand capture (query→page map, authority-relative ladder), operational runbooks (traffic-drop triage, GSC lag discipline, CTR loop), evidence-graded AI search/GEO doctrine, and the full over-optimization anti-pattern catalog. Behaviorally tested against the real failure mode: capable models over-optimizing subtly, not crudely.",
+  "version": "2.0.0",
+  "description": "Search work on any website: what changed in 2026 and what is commonly stated wrongly, each fact traced to its source, and the procedures that found real faults. Reading Search Console, indexing, canonicals and robots, AI Overviews and AI crawlers, structured data, launches, site moves, and checking SEO advice. It leaves out what a strong model already knows.",
   "author": {
     "name": "TheMizeGuy",
     "url": "https://github.com/TheMizeGuy"
@@ -9,5 +9,5 @@
   "homepage": "https://github.com/TheMizeGuy/seo-optimization-public",
   "repository": "https://github.com/TheMizeGuy/seo-optimization-public",
   "license": "MIT",
-  "keywords": ["seo", "google", "rankings", "keyword-research", "structured-data", "ai-search", "geo", "technical-seo", "e-e-a-t", "search-console"]
+  "keywords": ["seo", "google", "search-console", "indexing", "crawling", "canonical", "ai-search", "ai-crawlers", "geo", "structured-data", "technical-seo", "site-migration"]
 }

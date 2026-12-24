@@ -1,239 +1,51 @@
 ---
 name: seo-optimization
-description: "Use when adding, moving or removing a public page or URL, when changing anything a search engine reads from one (title, meta description, headings, content, canonical, robots, sitemap, JSON-LD, hreflang, internal links), and for any other SEO work on any website: auditing or improving Google rankings, organic traffic or search visibility; keyword research and non-branded query targeting; Core Web Vitals for search; E-E-A-T and topical authority; backlinks; AI search visibility (AI Overviews, AI Mode, GEO, AEO, ChatGPT, Perplexity); diagnosing traffic drops, penalties, indexing problems or core-update impact; site migrations; new-site setup; local SEO and Google Business Profile; e-commerce, YMYL, video, image and international SEO. Also use when tempted to add keywords, schema or SEO copy to a page: the skill decides whether that is optimization or bloat. Keywords: SERP, long-tail, query mapping, crawl, index, CTR, over-optimization."
+description: "Use for search work on any website, before you decide or change anything: Search Console (GSC) or Analytics figures, a fall in clicks or rankings, pages that are not indexed, a failed validation, a weak click rate, requesting indexing; adding, moving, merging or removing a public page or URL; changing what a search engine reads from a page (title, headings, meta description, text, canonical, robots, sitemap, status codes, redirects, hreflang, JSON-LD, internal links); planning pages for a topic or a launch; a Google update, a manual action, a site move; AI Overviews, AI Mode, ChatGPT, GEO and AI crawlers, whether to allow, block or measure them; and checking SEO advice that came from a person, a tool or another AI model. It holds what changed in 2026 and what is commonly stated wrongly, each fact with its source, and the procedures that found real faults."
 ---
 
-# SEO Optimization — natural ranking, real authority
+# SEO: what changed, what is often wrong, what to check first
 
-## Overview
+General SEO knowledge is not repeated here. Facts were traced to their sources on 2026-12-24, and the reference files name them; "one site" in them is a live site that was measured. The rules of the site you work on override this skill.
 
-Google ranks the best answer from the most trusted source. Optimization makes that quality
-legible to machines; it never substitutes for it. **Over-optimization is penalized harder than
-under-optimization**: the manual pure-spam actions issued alongside the March 2024 core update deindexed 837 of 49,345 tracked sites (Ian Nuttall's sample; every one showed AI-generated-content signals), and the March and May 2026 core updates
-rewarded first-party "destination" content and demoted optimization theater (May:
-intermediaries and aggregators lost heavily — major losers −40% to −63% visibility, Sistrix —
-while first-party destination sources gained). Google's own May 2026 AI-search
-doctrine collapses the new surface into the old rule: "GEO is still SEO". No special markup, no
-llms.txt, no chunk-rewriting; the same natural content wins both.
+## How to work
 
-**When in doubt, leave it out.**
+1. **Look before you judge.** Read the rows (Search Console by page and by query), the page as it is served (raw HTML, then rendered) and what Google holds for that address (URL Inspection, date of the last crawl first). Say which of these you could not see.
+2. **Sort every finding** before it enters a work list: live defect (it reproduces today), already fixed (Google has not come back yet), intended, idea to test, not measured. Fix live defects at once. The rest needs a reason.
+3. **Protect what earns.** List the pages that bring clicks before you touch a template, a route or a robots rule. On those pages add below what is there. Leave title, main heading, description, canonical, address and robots tag alone unless the rows show a fault, and keep a way back.
+4. **Ship one change at a time per group of pages, so that a result has one cause.** Before it ships, write down the baseline, the pages that stay unchanged for comparison, the date of the reading and the result that would make you undo it.
+5. **Check what was deployed.** Status and headers (`X-Robots-Tag` and a canonical there count like those in the page), robots, canonical, title and JSON-LD in the raw and in the rendered HTML, the sitemap entry, the links to the page. Then spend Google's few recrawl requests on the pages shown most (`reference/search-console.md`) and tell Bing.
+6. **Report what the evidence shows and what it cannot show.** Nobody outside Google can give a factor's weight, split a ranking gap into on-site and off-site shares, or promise a position or a date.
 
-## Scope
+## Rules that prevent lasting damage
 
-**Not for:** paid search, pure social campaigns. Site-specific data-layer skills (a site's own
-GSC/GA4 pull workflows) handle their site's data plumbing — pair this skill with them, don't
-replace them. **Site-specific policies (brand guardrails, consent
-banners, family-friendly rules, "untouchable" surfaces) always override anything here.**
+- **Index signals do not depend on whether data is there right now.** When the read behind a page fails, serve the last good copy, else 503 with `Retry-After`, for two days at most. A page that is only empty for now stays 200 and indexable. Neither gets a 404, 410, `noindex` or an empty sitemap (`reference/crawling-and-indexing.md`).
+- **To take a page out of Google, use `noindex` and leave it crawlable.** A robots.txt block hides the `noindex`, and a canonical or `noindex` on a blocked page is never read.
+- **Every page of a list and every translation is its own canonical.** A translated page that is still not indexed after the first weeks is a finding, not the normal state.
+- **An error page or a bot check with status 200 is worse than an honest 503.** Google can file every address that showed it as a duplicate of another site's page.
+- **Two of your pages for one query are not a fault by themselves.** Merge only near-duplicates or pages that keep replacing each other, after checking which other queries each one serves.
+- **Low clicks are no reason for `noindex` or a rewrite.** Improve first, and remove only what cannot be saved or was made for search engines.
+- **Do not fetch Google's result pages by script.** Google's policies bar automated queries. Use the session's search tool or a person's browser.
 
-## What actually ranks — allocate effort by weight
+## Which file to read
 
-| Factor | Weight | Implication |
-|---|---|---|
-| Consistent satisfying content | 24% ↑ | The #1 lever is always the content itself |
-| Niche expertise (topical authority) | 14% ↑ | Depth before breadth; clusters, not scattered posts |
-| Searcher engagement | 13% ↑ | NavBoost counts clicks, dwell, pogo-sticking |
-| Keywords in title tag | 12% ↓ | One accurate title, not a keyword container |
-| Backlinks | 12% ↓ | Earned authority; declining weight |
-| Content freshness | 6% | Real updates, never a date bump; how often: `reference/on-page-and-content.md` |
-| Trustworthiness | 5% ↑ | E-E-A-T: `reference/on-page-and-content.md` |
-| Mobile-first 4%, link diversity 3%, page speed 2%, brand mentions 2% | 11% together | Keep them sound; rarely the lever |
-| Everything else (site security, internal links, schema, meta, URL and header keywords…) | 3% together | Hygiene, never strategy |
-
-Source: [First Page Sage, Q3 2026](https://firstpagesage.com/seo-blog/the-google-algorithm-ranking-factors/), its own estimates, not Google's figures.
-
-Confirmed internal signals worth acting on (2024 API leak + DOJ trial): **NavBoost** (good/bad
-clicks, last-longest-click, 13-month window): satisfy intent so users don't bounce back to the
-SERP. **siteAuthority** (domain-level): site-wide quality compounds. **siteFocusScore**:
-topical focus beats sprawl. **originality scoring**: don't rephrase competitors.
-**titlematchScore**: the title must match the queries you actually target.
-
-## The naturalness gate — every element passes before shipping
-
-**The test: would this element read the same if search engines didn't exist?** If a human editor
-with no SEO knowledge would flag it as odd, redundant, or list-like, it fails, regardless of
-which "signal" justifies it.
-
-The failure this gate exists for is rarely crude stuffing. It is *systematic mild
-over-optimization*: each choice defensible, the sum reading as SEO'd. The recipes below are the
-required shape.
-
-### What natural elements ARE
-
-| Element | Recipe | The smell that fails the gate |
-|---|---|---|
-| Title tag | ONE primary phrase the way a person says it + one concrete differentiator, brand last, 50-60 chars | Two query phrases joined by "with/&/,": a keyword container — a prime rewrite trigger (Google rewrites a third to three quarters of titles depending on the study's definition; over 60 chars is rewritten >95% of the time) |
-| H1 | States what the page delivers, in the page's own voice | Title-tag keyword set restated |
-| Headings | Outline the content from user questions/tasks FIRST, then check which queries it serves | Any heading traceable to a keyword list rather than the outline |
-| Body copy | Answers, evidence, specifics a reader needs; entities appear where they serve the sentence | A 4+ item entity/species/brand list justified as "coverage"; word count added as "depth" |
-| Meta description | One-sentence pitch of what the reader gets + call to action | Query phrases packed for bolding |
-| Anchors | Describe the destination in the sentence's own words | Exact-match anchors chosen to hit a distribution quota |
-| Boilerplate (nav, footer, taglines) | Names sections; expresses brand voice | Keywords inserted into nav labels, footer straplines, copyright lines |
-| Schema | Marks up what the page visibly IS, real data only | Types added for eligibility; markup diverging from visible content (manual-action category) |
-| FAQ | Questions users genuinely ask, answered plainly | Q&A written as "mini landing targets" for PAA capture |
-
-Worked examples, illustrative: the shape changes with the page, the gate does not.
-
-- FAILS: `Best Hiking Boots 2026 — Waterproof Hiking Boots, Trail Boots & Backpacking Footwear | TrailLab` — three query phrases spliced with "—/&": a keyword container; Google rewrites it, users don't click it.
-- PASSES (roundup): `Best Hiking Boots of 2026: 14 Pairs Trail-Tested | TrailLab` — one phrase the way a person says it, one concrete differentiator ("14 pairs trail-tested"), brand last, 59 chars.
-- PASSES (local service): `Emergency Plumber in Austin: 45-Minute Arrival | PipeWorks` — 58 chars.
-- PASSES (how-to): `How to Repot a Monstera Without Root Shock | Fernwise` — 53 chars.
-
-### Rationalizations and why they fail
-
-| Rationalization | Reality |
+| Your task | Read |
 |---|---|
-| "Front-load the primary keyword AND cover the secondaries in the title" | That's a container, not a title. Secondaries live in H2s, body, and other pages |
-| "Headings are weighted relevance signals — one per target query" | Query-mapped structure is doorway thinking at section scale. Outline from user needs |
-| "Modern ranking is entity-based, so list the entities" | Entity stuffing is keyword stuffing in 2026 clothes. Entities serve sentences, not inventories |
-| "Sitewide anchors and boilerplate reinforce the topic" | Boilerplate keywords are the oldest stuffing pattern there is |
-| "Each FAQ is a mini landing target" | Write what users ask. SERP capture follows genuine questions, not the reverse |
-| "More schema types, more eligibility" | Schema-content mismatch is a manual action. FAQ rich results are dead (May 2026); markup for them is cargo cult |
-| "300 more words adds depth" | Depth = new answers. Padding raises pogo-sticking, and NavBoost counts it |
-| "It's white-hat, so more is better" | The failure mode isn't spam; it's a page that reads SEO'd. That's what engagement signals punish |
+| Search Console or Analytics rows: clicks or rankings fell, a page is not indexed, a validation failed, is this click rate low, did a change work, request indexing | `reference/search-console.md` |
+| Robots, noindex, 404, 410 and 503, soft 404, "Google chose different canonical", "Indexed, though blocked by robots.txt", sitemaps, translated pages, filters, error text in a snippet, speed, a CDN or firewall, a site move | `reference/crawling-and-indexing.md` |
+| Titles, headings, text, dates, links; a page that already earns clicks; build or merge a page; plan for a launch; what can be promised, also after a Google update or a manual action; pasted advice | `reference/pages-and-content.md` |
+| AI Overviews, AI Mode, ChatGPT and other assistants; GPTBot and other AI crawlers in robots.txt or Cloudflare; opting out; whether a GEO tactic works; measuring AI visits | `reference/ai-search.md` |
+| JSON-LD, rich results, `Product`, FAQ, `NewsArticle`, review stars, site name, a structured-data report | `reference/structured-data.md` |
+| Shops and listing pages, comparison sites, pages generated from a dataset, forums, local pages, news, Discover and Favorites, regional sites | `reference/special-cases.md` |
 
-### Red flags — self-check before shipping
+## What goes out of date first
 
-- A title with "&" or a second joiner splicing query phrases together
-- Any heading you generated from the keyword list instead of the content outline
-- A sentence listing 4+ entities where 2 do the explanatory job
-- Keyword edits to nav labels, footers, taglines, or decorative-image alt text
-- Copy you would not keep if Google didn't exist
-- Justifying any element by its signal weight instead of its reader value
-- Impressions, AI mentions, or long-tail coverage rising while clicks, engaged sessions, branded
-  demand, conversions, and citation quality stay flat/down
+Check these at the source before you rely on them. The reference files mark what else changes within months.
 
-## Workflow
-
-**0. Validate intent before touching anything.** Check what the live SERP serves for the target
-query: page type, format, who ranks. Content type must match the SERP pattern (product pages
-rank for product SERPs; a blog post won't). If you can't check the live SERP, say so explicitly
-and mark the assumption. Then apply the **destination test**: is this site the natural endpoint
-for the query (owns the data, inventory, or expertise), or a layer between the user and the
-answer? Aggregation-shaped content is structurally at risk regardless of polish, in both classic
-ranking and AI citation (evidence and sourcing: `reference/ai-search-geo.md` §4).
-
-**0.5. Run the policy/risk preflight before adding URLs or copy.** If the request asks for
-"maximum pages", "GEO hacks", "AI mentions", "programmatic scale", "city pages", "affiliate
-roundups", "expired domains", or "parasite/reputation leverage", classify it before optimizing:
-
-| Risk | The question that decides it |
+| Fact, as of 2026-12-24 | Look here |
 |---|---|
-| Scaled content / impression farming | Do these pages exist only because they could earn impressions? |
-| AI-response manipulation | Is the page meant to manipulate AI answers rather than help a user complete a task? |
-| Doorway/cannibalization | Are variants targeting the same intent with thin substitutions? |
-| Site reputation abuse | Is third-party or weakly owned content using the host's authority more than its own value? Google's Aug 28, 2026 policy rewrite judges it on four factors: presentation relative to the host, quality relative to the main domain, stated or implied authorship, and near-identical reuse across other sites |
-| Thin affiliation | Is the page merchant copy with no first-hand testing, comparison, pricing/context, or decision help added? |
-| Expired-domain abuse | Is authority being borrowed from an unrelated prior domain purpose? |
-
-Any "yes" moves the work to `reference/anti-patterns.md` before implementation. The compliant
-path is fewer stronger pages with original evidence, clear ownership, crawlable structure, and a
-measurable user/business purpose.
-
-**1. Audit before optimizing** (existing sites) — `reference/measurement-and-audit.md`. For a
-deployed site, the proven full-audit shape is three read-only lenses that triangulate:
-SERP/competitor/intent + in-repo technical (file:line evidence) + deployed crawlability
-(rendered HTML, ~30 URLs). Never audit only the repo — audit what production serves. Run them as
-parallel subagents, or inline when the site is small, and check each result against its acceptance
-criteria in that file before synthesizing.
-
-Minimum evidence floor before any recommendation, audit or not: (1) live SERP for 2-3 target
-queries, (2) rendered HTML of the key pages from production, (3) GSC 28-day data when
-accessible. Prefer live instruments per the evidence toolchain in
-`reference/measurement-and-audit.md`, and label anything second-hand. Classify every GSC-sourced
-finding LIVE-DEFECT / ALREADY-FIXED / INTENDED before it enters the work list: GSC reports
-Google's last crawl, which can trail your deploys by weeks.
-
-**2. Prioritize by weight × effort.** P0 = anything blocking crawl/index (robots, noindex,
-broken canonicals); fix immediately. Then work the weight table top-down: content completeness
-before title polish before schema hygiene. Do not spend equal effort on 1%-weight items.
-
-**3. Implement through the naturalness gate.** Recipes above; depth per element in
-`reference/`. New public routes ship with sitemap entries in the same change.
-
-**4. Verify.** The work is done when each of these holds:
-
-- Rendered HTML (not view-source) shows the intended title/meta/canonical/robots/H1 and JSON-LD
-  on every changed URL. Fetch it as an ordinary client, with the site's verification header where
-  its edge needs one; URL Inspection's live test shows what Google gets
-  (`reference/technical-seo.md` § Rendered Production Capture).
-- Every changed schema block passes the Rich Results Test with zero errors — structured data
-  that fails validation is worse than none.
-- New/changed public routes appear in the sitemap in the same change; GSC URL inspection run
-  and indexing requested.
-- The red-flags self-check (above) re-run against the final diff comes back clean.
-- Post-deploy: rendered-HTML check repeated on production, not assumed from staging.
-
-The production check needs the deploy. The indexing request (Search Console) and the Rich Results
-Test need a browser: do both yourself where the machine has a signed-in one and its owner lets you
-use it. Run every check the session can reach and report its actual output. Where the Rich
-Results Test is out of reach, check each changed block against the practical minimums in
-`reference/structured-data.md` and say the test itself is still owed. Hand the checks that could
-not be run to the owner as a list (URL, check, expected result) and state plainly that they are
-outstanding. A check out of reach is handed off: it is never skipped silently, and never a
-reason to stop before the other checks are run.
-
-## The honesty rule
-
-Most "why aren't we on page 1" cases decompose to roughly **70% off-site** (brand authority,
-backlinks, ecosystem presence) **+ 30% content keyword leadership**; technical SEO is usually
-already adequate (proven in production, 2026-05). Treat the 70/30 figure as the starting
-estimate: state the on-site/off-site split for this site in every diagnosis, moved to wherever
-the audit's evidence puts it, instead of inventing on-site work to look busy. Set honest
-timelines: algorithmic recovery 6–24 months, authority building 6–12 months, content clusters
-3–6 months to +40% traffic. A deliverable that promises head-term rankings from on-page tweaks
-alone is wrong.
-
-The split is a diagnosis of HEAD-term gaps, never a reason to skip non-branded demand capture:
-authority sets the ceiling, query coverage fills everything under it, and mid/long-tail function
-queries are winnable at current authority while the brand work compounds
-(`reference/keyword-strategy.md`, the authority-relative ladder). A rising branded line with a
-flat non-branded line means the site is found only by people who already know it — that is the
-gap this skill exists to close, worked in both lanes at once.
-
-## Decision trees
-
-```
-New site, no SEO?          -> measurement-and-audit (launch checklist) -> technical-seo -> on-page-and-content
-Adding, moving or removing a page? -> keyword-strategy (query→page map) -> on-page-and-content -> technical-seo (sitemap, canonical, 301/410)
-Traffic dropped?           -> measurement-and-audit (traffic-drop triage runbook) -> anti-patterns (penalty recovery)
-Not indexed / GSC 404s or coverage errors? -> measurement-and-audit (GSC lag discipline: LIVE-DEFECT / ALREADY-FIXED / INTENDED) -> technical-seo (indexing signals, status codes)
-Bad CTR at stable positions? -> measurement-and-audit (CTR quick-win loop) -> on-page-and-content (title/meta recipes)
-Overtake a specific competitor? -> authority-and-offpage (five-gap framework) -> keyword-strategy (gap queries)
-How often to publish/update? -> on-page-and-content (publishing cadence, freshness/decay)
-Rank for what the site does? (non-branded) -> keyword-strategy (function-query coverage, query→page map) -> on-page-and-content
-Building a content program?-> keyword-strategy (map first) -> on-page-and-content (clusters, E-E-A-T) -> authority-and-offpage (entity)
-Not ranking despite clean tech? -> authority-and-offpage + the honesty rule + keyword-strategy (the winnable middle)
-AI visibility?             -> ai-search-geo -> structured-data (entity graph) -> on-page-and-content
-Schema work?               -> structured-data (mirror-visible-content rules first)
-Local / intl / video / image / news / e-commerce / migration / YMYL? -> specialized
-Tempted to add keywords/schema/SEO copy? -> the naturalness gate, then decide
-```
-
-## Common mistakes
-
-| Mistake | Consequence |
-|---|---|
-| Lazy-loading the LCP image | The most common self-inflicted CWV regression |
-| FAQ/schema JSON-LD drifting from visible text | Structured-data spam signal; manual-action category |
-| `aggregateRating` without real collected ratings, or built on fake or undisclosed incentivized reviews (review-snippet guideline, Jul 24, 2026) | Manual action strips ALL rich results site-wide |
-| noindex/robots block left on after staging or migration | Silent deindexing; check first in every audit |
-| Optimizing titles for keywords at the cost of click-appeal | NavBoost measures clicks; a keyword title nobody clicks loses twice |
-| New page per query variant | Cannibalization — consolidate, 301 the loser |
-| Growing impressions without clicks/engagement/conversions | Impression farming — stop expansion and improve intent satisfaction |
-| Panic-editing during a core-update rollout | Noise that masks what actually moved; wait for rollout completion |
-| Fixing stale GSC findings without live verification | Phantom-fix churn: in one production audit, 8 of 9 GSC-bucket findings were already fixed or intended. Classify LIVE-DEFECT / ALREADY-FIXED / INTENDED first |
-| Trusting SEO-tool metrics uncritically | "Engagement Reliability" (2026) is a fabricated CWV metric circulating in content mills. Verify against Google primary sources |
-
-## Reference map
-
-| File | Contents | Load when |
-|---|---|---|
-| `reference/on-page-and-content.md` | Titles, meta, headings, intent, internal links, images, E-E-A-T, YMYL requirements, clusters, freshness/decay, publishing cadence, content workflow | Writing or reviewing any page/content |
-| `reference/keyword-strategy.md` | Non-branded demand capture: function-query coverage, query→page map, research pipeline, KD ladder, low-volume reality, non-branded measurement | Choosing what to rank for; "we only rank for our name" |
-| `reference/technical-seo.md` | Crawl/index, sitemaps, canonicals, CWV fixes, JS SEO, status codes, server config | Technical work or audits |
-| `reference/structured-data.md` | JSON-LD doctrine, type selection, @id entity graph, deprecations, validation, snippets/PAA/Discover | Any schema work |
-| `reference/authority-and-offpage.md` | Link quality, disavow, brand signals, entity SEO/Knowledge Graph, digital PR, competitor gaps | Authority strategy; "why aren't we ranking" |
-| `reference/ai-search-geo.md` | AI Overviews/AI Mode state, evidence-backed GEO, llms.txt verdict, AI crawlers, AI-traffic measurement | AI-search questions |
-| `reference/measurement-and-audit.md` | GSC/GA4, KPIs, live evidence toolchain, GSC lag discipline, traffic-drop triage runbook, audit methodology + 3-agent pattern, launch checklist, cadence, update response | Audits, reporting, monitoring, traffic drops |
-| `reference/anti-patterns.md` | The full over-optimization catalog: crude spam AND the subtle 2026 class, detection heuristics, recovery | Before shipping; penalty triage |
-| `reference/specialized.md` | Local, mobile/intl, video/image, news/publisher, e-commerce, platform gotchas, migration, accessibility, YMYL | Situation-specific rules |
+| Google announces core updates in advance, and the status dashboard lists them from the announcement: the start is the "Released" line inside the entry, which can be posted weeks late. A January 2027 core update is announced | status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history |
+| Signed-out searchers get three result pages since 16 December 2026, so rank trackers are blind or out of date below position 30 | `reference/search-console.md` |
+| Search Console reports clicks and click rate for AI features, and query groups, but no single queries and no positions | support.google.com/webmasters/answer/16984139 |
+| One robots.txt group, `User-agent: __usage_ai-training`, is meant to refuse AI training everywhere. Only Anthropic honors it yet, so keep the named tokens. Microsoft will from 2027-02-01, Google plans to in early 2027 | developers.google.com/crawling/docs/google-extended |
+| Google's control over AI features works per property. A UK order requires one per page by March 2027; elsewhere is open | `reference/ai-search.md` |
+| Core Web Vitals count full page loads only, until about May 2027 | web.dev/blog/crux-experimental-soft-navs |
