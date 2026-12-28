@@ -5,7 +5,7 @@ description: "Use for search work on any website, before you decide or change an
 
 # SEO: what changed, what is often wrong, what to check first
 
-General SEO knowledge is not repeated here. Facts were traced to their sources on 2026-12-24, and the reference files name them; "one site" in them is a live site that was measured. The rules of the site you work on override this skill.
+General SEO knowledge is not repeated here. Facts were traced on 2026-12-24 to the sources named below and in the reference files; "one site" there is a live site that was measured. The rules of the site you work on override this skill.
 
 ## How to work
 
@@ -14,16 +14,16 @@ General SEO knowledge is not repeated here. Facts were traced to their sources o
 3. **Protect what earns.** List the pages that bring clicks before you touch a template, a route or a robots rule. On those pages add below what is there. Leave title, main heading, description, canonical, address and robots tag alone unless the rows show a fault, and keep a way back.
 4. **Ship one change at a time per group of pages, so that a result has one cause.** Before it ships, write down the baseline, the pages that stay unchanged for comparison, the date of the reading and the result that would make you undo it.
 5. **Check what was deployed.** Status and headers (`X-Robots-Tag` and a canonical there count like those in the page), robots, canonical, title and JSON-LD in the raw and in the rendered HTML, the sitemap entry, the links to the page. Then spend Google's few recrawl requests on the pages shown most (`reference/search-console.md`) and tell Bing.
-6. **Report what the evidence shows and what it cannot show.** Nobody outside Google can give a factor's weight, split a ranking gap into on-site and off-site shares, or promise a position or a date.
+6. **Report what the evidence shows and what it cannot show.** Nobody outside Google can give a factor's weight [[weights]], split a ranking gap into on-site and off-site shares, or promise a position or a date [[no-guarantee]].
 
 ## Rules that prevent lasting damage
 
 - **Index signals do not depend on whether data is there right now.** When the read behind a page fails, serve the last good copy, else 503 with `Retry-After`, for two days at most. A page that is only empty for now stays 200 and indexable. Neither gets a 404, 410, `noindex` or an empty sitemap (`reference/crawling-and-indexing.md`).
 - **To take a page out of Google, use `noindex` and leave it crawlable.** A robots.txt block hides the `noindex`, and a canonical or `noindex` on a blocked page is never read.
-- **Every page of a list and every translation is its own canonical.** A translated page that is still not indexed after the first weeks is a finding, not the normal state.
+- **Every page of a list and every translation is its own canonical** [[pagination]]. A translated page that is still not indexed after the first weeks is a finding, not the normal state.
 - **An error page or a bot check with status 200 is worse than an honest 503.** Google can file every address that showed it as a duplicate of another site's page.
-- **Two of your pages for one query are not a fault by themselves.** Merge only near-duplicates or pages that keep replacing each other, after checking which other queries each one serves.
-- **Low clicks are no reason for `noindex` or a rewrite.** Improve first, and remove only what cannot be saved or was made for search engines.
+- **Two of your pages for one query are not a fault by themselves** [[same-query]]. Merge only near-duplicates or pages that keep replacing each other, after checking which other queries each one serves.
+- **Low clicks are no reason for `noindex` or a rewrite.** Improve first, and remove only what cannot be saved or was made for search engines [[core-updates]].
 - **Do not fetch Google's result pages by script.** Google's policies bar automated queries. Use the session's search tool or a person's browser.
 
 ## Which file to read
@@ -43,9 +43,19 @@ Check these at the source before you rely on them. The reference files mark what
 
 | Fact, as of 2026-12-24 | Look here |
 |---|---|
-| Google announces core updates in advance, and the status dashboard lists them from the announcement: the start is the "Released" line inside the entry, which can be posted weeks late. A January 2027 core update is announced | status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history |
+| Google announces core updates in advance, and the status dashboard lists them from the announcement: the start is the "Released" line inside the entry, which can be posted weeks late. A January 2027 core update is announced | https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history |
 | Signed-out searchers get three result pages since 16 December 2026, so rank trackers are blind or out of date below position 30 | `reference/search-console.md` |
-| Search Console reports clicks and click rate for AI features, and query groups, but no single queries and no positions | support.google.com/webmasters/answer/16984139 |
-| One robots.txt group, `User-agent: __usage_ai-training`, is meant to refuse AI training everywhere. Only Anthropic honors it yet, so keep the named tokens. Microsoft will from 2027-02-01, Google plans to in early 2027 | developers.google.com/crawling/docs/google-extended |
+| Search Console reports clicks and click rate for AI features, and query groups, but no single queries and no positions | https://support.google.com/webmasters/answer/16984139 |
+| One robots.txt group, `User-agent: __usage_ai-training`, is meant to refuse AI training everywhere. Only Anthropic honors it yet, so keep the named tokens. Microsoft will from 2027-02-01, Google plans to in early 2027 | https://developers.google.com/crawling/docs/google-extended |
 | Google's control over AI features works per property. A UK order requires one per page by March 2027; elsewhere is open | `reference/ai-search.md` |
-| Core Web Vitals count full page loads only, until about May 2027 | web.dev/blog/crux-experimental-soft-navs |
+| Core Web Vitals count full page loads only, until about May 2027 | https://web.dev/blog/crux-experimental-soft-navs |
+
+## Sources
+
+Each tag in brackets links to its page; the date is the page's own.
+
+[weights]: https://www.google.com/search/howsearchworks/how-search-works/ranking-results/
+[no-guarantee]: https://developers.google.com/search/docs/fundamentals/do-i-need-seo "2026-06-05"
+[pagination]: https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading "2025-12-10"
+[same-query]: https://www.searchenginejournal.com/google-answers-seo-question-about-keyword-cannibalization/556472/ "2025-09-22"
+[core-updates]: https://developers.google.com/search/docs/ranking/core-updates "2026-12-01"

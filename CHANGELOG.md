@@ -1,5 +1,9 @@
 # Changelog — seo-optimization
 
+## Unreleased
+
+- Five rules in `SKILL.md` name the page they rest on, and the addresses in its table are links.
+
 ## 2.0.1 — 2026-12-28
 
 The advice is the same. What changed is what you can check.
