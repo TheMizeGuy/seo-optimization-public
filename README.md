@@ -55,7 +55,7 @@ by themselves, a running one after `/reload-plugins`.
 ```bash
 git clone https://github.com/TheMizeGuy/seo-optimization-public.git
 mkdir -p ~/.claude/skills
-ln -s "$(pwd)/seo-optimization-public/skills/seo-optimization" ~/.claude/skills/seo-optimization
+ln -s "$PWD/seo-optimization-public/skills/seo-optimization" ~/.claude/skills/
 ```
 
 Updates arrive when you run `git pull` in the clone. Use one way, not both: with the plugin installed and the
