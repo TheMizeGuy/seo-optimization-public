@@ -21,9 +21,9 @@ rank tracker or a keyword tool.
 | FAQ markup brings a richer result | Google has [not shown it](https://developers.google.com/search/updates) since 7 May 2026 |
 | The rank tracker says position 45 | Signed-out searchers have to sign in after page 3 since 16 December 2026, so below position 30 trackers show [old figures or none](https://www.seroundtable.com/google-search-login-30-results-42783.html) |
 
-Earlier versions of this skill said the first three too. For version 2.0.0 each of its 1,108 claims was held
-against the original source: 463 were true as written, 307 said more than their source, 117 were false. The
-[changelog](CHANGELOG.md) has the rest.
+Earlier versions of this skill said the first three too. Before 2.0.0 the 1,108 claims of the old text were
+held against their sources: 463 were true as written, 307 said more than their source, 117 were false. What
+did not hold was corrected or dropped. The [changelog](CHANGELOG.md) has the rest.
 
 ## Why trust it
 
