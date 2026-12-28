@@ -1,8 +1,29 @@
-# Changelog — seo-optimization (public)
+# Changelog — seo-optimization
+
+## 2.0.1 — 2026-12-28
+
+The advice is the same. What changed is what you can check.
+
+- Every source tag in the reference files, such as `[errors]`, is now a link to the page behind the
+  statement. The date of the page shows when you point at it.
+- Five observations from one live site now say so. They stood in `search-console.md` and
+  `pages-and-content.md` without that mark and without a source.
+- Nine statements name the page they rest on, which they did not before. One example: that refusing
+  `Google-Extended` also ends use as a source in the Gemini app. Four pages are new in the source lists.
+- The README shows what the skill corrects, how it was measured and where that measurement is weak. The
+  measurement is described more fully under 2.0.0 below.
+- The second way to install works on a machine that has no `~/.claude/skills` folder yet.
+- To load the skill by hand you type `/seo-optimization:seo-optimization`, or `/seo-optimization` if you
+  linked it. The usage guide named the tool call of the model instead.
+- The README says that this repository is generated from a private source, and that corrections are welcome
+  as an issue.
+
+All 272 quotes behind the public facts were looked up again on 2026-12-28: 271 still stood on their pages,
+and the last page refuses scripts.
 
 ## 2.0.0 — 2026-12-24
 
-Rebuilt from evidence, a quarter of the size.
+Rebuilt from evidence: 210 KB became 59 KB.
 
 **Why.** The skill was taken apart into 1,108 checkable claims, and each was held against its original
 source. 463 were true as written, 307 said more than their source, 132 had none, 117 were false, 77
@@ -10,7 +31,8 @@ were outdated and 12 could not be checked. On the 269 questions where a wrong st
 sessions did no better with the skill than without it (81.8% against 83.6% right).
 
 **What stays** is what a strong model gets wrong or cannot know, plus the procedures that found or
-caused real faults on a live site. Each statement was traced to its source on 2026-12-24.
+caused real faults on a live site. On 2026-12-24 each statement was traced to its source or to a
+measurement.
 
 **Gone:** every ranking-factor weight, click-rate tables by position, the split between on-site and
 off-site causes, recovery and migration timelines, word counts and publishing frequency, the
@@ -22,7 +44,7 @@ the skill already knows.
 - Two pages showing for one query are no reason to merge them.
 - A translated page that is not indexed is a finding, not the normal state.
 - Pages of a series do not point their canonical at page 1.
-- Google starts to drop URLs after about two days of 503, not a week.
+- Google drops URLs after more than two days of 503, not a week.
 - Refusing `Google-Extended` also ends links in the Gemini app.
 - A structured-data manual action takes rich results from the affected pages only.
 - A disavow file is not maintained on a schedule.
@@ -32,14 +54,23 @@ the skill already knows.
 
 - Signed-out searchers have to sign in after result page 3 since 16 December, so rank trackers are blind or out of date below position 30, and Search Console counts fewer impressions there.
 - The December core update ran from 2 to 18 December. It also changed personalized results, which no signed-out tracker sees. A January 2027 core update is announced.
-- Refusing AI training, the AI report's clicks, Cloudflare's new crawler settings and the supplier feature, as they stand on 2026-12-24.
+- As they stand on 2026-12-24: how to refuse AI training, the clicks in Search Console's report on AI features, Cloudflare's new crawler settings, and Google's supplier feature for shops and other direct providers.
 
 **The description** names Search Console, indexing requests, AI crawlers and pasted advice, so that the
 skill loads where it is needed.
 
 **Measured before the release,** no skill against 1.3.5 against 2.0.0: on 487 settled questions 81.3%, 81.5%
-and 91.0% of the answers were right. On ten past problems with a known outcome, three runs each, the main
-answer was right every time in all three arms: the gain is in facts, not in reasoning.
+and 91.0% of the answers were right. Against no skill, 59 answers became right and 12 became wrong. On ten
+past problems with a known outcome, three runs each, the main answer was right every time in all three arms,
+and the finer points (61%, 64% and 67%) do not differ beyond chance: the gain is in facts, not in reasoning.
+Asked six typical questions twice, a fresh session loaded 1.3.5 in 8 of 12 runs and 2.0.0 in 12 of 12.
+
+How that was done, and how far it goes: Claude Opus answered each question once, in at most 80 words and
+without web access, and Opus also marked the replies against the settled answer. The questions come from the
+same research as the text. 168 of them ask for facts found in the work on 2.0.0, and there the share went
+from 76.2% to 94.0%; on the 319 taken from the claims of 1.3.5 it went from 84.0% to 89.3%. So the figure
+shows that the facts arrive, not how the skill does on other questions. The question set and the site data
+behind the ten problems are private, so the run cannot be repeated from this repository.
 
 ## 1.3.5 — 2026-12-22
 

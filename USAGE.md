@@ -4,7 +4,7 @@ Install and layout: [README.md](README.md).
 
 ## What it does
 
-The skill loads by itself when a session reads Search Console or Analytics figures, changes what a search engine reads from a page, adds or moves a public page, plans pages for a launch, deals with AI Overviews or AI crawlers, or checks SEO advice. To load it by hand, call the Skill tool with `seo-optimization:seo-optimization`.
+The skill loads by itself when a session reads Search Console or Analytics figures, changes what a search engine reads from a page, adds or moves a public page, plans pages for a launch, deals with AI Overviews or AI crawlers, or checks SEO advice. To load it by hand, type `/seo-optimization:seo-optimization`, or `/seo-optimization` if you linked the skill instead of installing the plugin.
 
 It does not teach SEO. A strong model already has the general knowledge. The skill adds what the model gets wrong: what changed in 2026, what is widely misstated, and the steps that found real faults. `SKILL.md` holds the working order, the rules that prevent lasting damage and a table that sends the session to one of six reference files.
 
@@ -18,6 +18,6 @@ It does not teach SEO. A strong model already has the general knowledge. The ski
 
 | You see | Do |
 |---|---|
-| The skill does not load | `claude plugin list` must show it enabled; run `/reload-plugins` after an update; or load it by name |
-| A fact that no longer matches the page it names | The page changed after 2026-12-24. Trust the page |
+| The skill does not load | Plugin: `claude plugin list` must show it enabled, and an open session needs `/reload-plugins` after an update. Linked skill: `/skills` must list it. Either way you can load it by hand, as above |
+| A fact that no longer matches the page it names | The page changed after 2026-12-24. Trust the page, and please open an [issue](https://github.com/TheMizeGuy/seo-optimization-public/issues) with its address |
 | A rule here conflicts with a rule of the site | The site's rule wins |

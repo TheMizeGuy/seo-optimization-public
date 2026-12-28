@@ -1,7 +1,7 @@
 {
   "name": "seo-optimization",
-  "version": "2.0.0",
-  "description": "Search work on any website: what changed in 2026 and what is commonly stated wrongly, each fact traced to its source, and the procedures that found real faults. Reading Search Console, indexing, canonicals and robots, AI Overviews and AI crawlers, structured data, launches, site moves, and checking SEO advice. It leaves out what a strong model already knows.",
+  "version": "2.0.1",
+  "description": "Search work on any website: what changed in 2026 and what is commonly stated wrongly, with the sources, and the procedures that found real faults. Reading Search Console, indexing, canonicals and robots, AI Overviews and AI crawlers, structured data, launches, site moves, and checking SEO advice. It leaves out what a strong model already knows.",
   "author": {
     "name": "TheMizeGuy",
     "url": "https://github.com/TheMizeGuy"

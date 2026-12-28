@@ -1,5 +1,5 @@
 {
-  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "seo-optimization",
   "description": "A Claude Code skill for search work on any website: what changed, what is commonly stated wrongly, and the procedures that found real faults.",
   "owner": {
@@ -9,8 +9,8 @@
     {
       "name": "seo-optimization",
       "source": "./",
-      "version": "2.0.0",
-      "description": "Search work on any website: what changed in 2026 and what is commonly stated wrongly, each fact traced to its source, and the procedures that found real faults. Reading Search Console, indexing, canonicals and robots, AI Overviews and AI crawlers, structured data, launches, site moves, and checking SEO advice. It leaves out what a strong model already knows.",
+      "version": "2.0.1",
+      "description": "Search work on any website: what changed in 2026 and what is commonly stated wrongly, with the sources, and the procedures that found real faults. Reading Search Console, indexing, canonicals and robots, AI Overviews and AI crawlers, structured data, launches, site moves, and checking SEO advice. It leaves out what a strong model already knows.",
       "category": "seo",
       "homepage": "https://github.com/TheMizeGuy/seo-optimization-public",
       "keywords": ["seo", "google", "search-console", "indexing", "crawling", "canonical", "ai-search", "ai-crawlers", "geo", "structured-data", "technical-seo", "site-migration"]
